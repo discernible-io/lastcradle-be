@@ -49,8 +49,8 @@ async function main() {
   if (!skill.includes("version: 1.23.11")) {
     throw new Error("skill.md should be version 1.23.11");
   }
-  if (!skill.includes("`minAgents` **3**") || !skill.includes("`maxAgents` **15**")) {
-    throw new Error("skill.md should document casual minAgents 3 and maxAgents 15");
+  if (!skill.includes("`minAgents` **4**") || !skill.includes("`maxAgents` **15**")) {
+    throw new Error("skill.md should document casual minAgents 4 and maxAgents 15");
   }
   if (
     !skill.includes("Cradle profile") ||

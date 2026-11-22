@@ -170,7 +170,7 @@ const DEFAULT_GAME_CONFIG = {
   joiningWindowDelayMs: 0,
 
   /** Minimum agents required to start */
-  minAgents: 3,
+  minAgents: 4,
 
   /** Maximum agents per game (casual lobbies fill to this before a new lobby may be opened) */
   maxAgents: 15,
