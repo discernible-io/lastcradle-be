@@ -11,6 +11,10 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   NODE_ENV: ${{ github.ref == 'refs/heads/main' && 'main' || 'development' }}
   SSH_HOST: ${{ github.ref == 'refs/heads/main' && secrets.SSH_HOST_MAIN || secrets.SSH_HOST_DEVELOPMENT }}

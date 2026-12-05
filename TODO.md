@@ -132,6 +132,7 @@ CI/CD, OpenAPI contract, `sendError()` on routes (including malformed JSON), Git
 | Linger on every deploy | **Met** | SSH + `ensure-podman-linger.sh` |
 | Advisory HTTPS health | **Met** | `continue-on-error: true`; JSON `status` grep |
 | In-container deploy tests | **Met** | Non-blocking step; smoke coverage (`/health`, timestamp, `/`) |
+| Deploy concurrency does not cancel in progress | **Met** | **Done 2026-12-05** — `deploy.yml` `concurrency.group: deploy-${{ github.ref }}` with `cancel-in-progress: false` (Actions only; not local deploy scripts) |
 | Slim API image, npm removed | **Met** | Multi-stage `api.Dockerfile` |
 | `apk` tini only in production stage | **Met** | `ENTRYPOINT ["/sbin/tini", "--"]` in `api.Dockerfile` |
 
