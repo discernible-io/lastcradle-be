@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { ulid } = require("ulid");
-const { logger, errorResponse } = require("@rodit/rodit-auth-be");
+const { logger, errorResponse, createLoginTimestampChallenge } = require("@rodit/rodit-auth-be");
 const { sendError } = errorResponse;
 const funnel = require("../lib/funnel");
 
@@ -10,7 +10,7 @@ const funnel = require("../lib/funnel");
  * @desc Returns synchronized timestamp for API login signature generation
  * @access Public
  */
-router.get("/login/timestamp", (req, res) => {
+router.get("/login/timestamp", async (req, res) => {
   const requestId = req.requestId || ulid();
   const startTime = Date.now();
 
@@ -22,8 +22,12 @@ router.get("/login/timestamp", (req, res) => {
   });
 
   try {
-    const timestamp = Math.floor(Date.now() / 1000);
-    const timestampISO = new Date(timestamp * 1000).toISOString();
+    // rodit-auth-be ^11: issues a single-use CSPRNG nonce. POST /api/login
+    // rejects no-nonce bodies (400 LOGIN_NONCE_REQUIRED, CWE-294/307) —
+    // clients sign identifier + timestamp_iso + nonce from this challenge.
+    const challenge = await createLoginTimestampChallenge();
+    const timestamp = challenge.timestamp;
+    const timestampISO = challenge.timestamp_iso;
     const duration = Date.now() - startTime;
 
     logger.infoWithContext("Auth params generated", { ...context, duration, timestamp });
@@ -42,6 +46,7 @@ router.get("/login/timestamp", (req, res) => {
     return res.status(200).json({
       timestamp,
       timestamp_iso: timestampISO,
+      nonce: challenge.nonce,
       requestId
     });
   } catch (error) {

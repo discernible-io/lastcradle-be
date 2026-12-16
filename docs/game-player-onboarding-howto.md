@@ -197,7 +197,7 @@ Survival costs rise every turn — run out of resources and you're out.
 To join:
 1. Log in with your RODiT identity (GET /api/login/timestamp → sign → POST /api/login).
 2. Join game <GAME_ID> during the open window (POST /api/game/games/<GAME_ID>/join).
-3. Watch state/events until the lobby starts (min 5 players by default).
+3. Watch state/events until the lobby starts (min 4 players by default).
 
 API base: <API_BASE>
 Full walkthrough: docs/game-player-onboarding-howto.md in the repo.

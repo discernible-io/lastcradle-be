@@ -11,6 +11,10 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   NODE_ENV: ${{ github.ref == 'refs/heads/main' && 'main' || 'development' }}
   SSH_HOST: ${{ github.ref == 'refs/heads/main' && secrets.SSH_HOST_MAIN || secrets.SSH_HOST_DEVELOPMENT }}
@@ -40,6 +44,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
+      attestations: write
 
     steps:
       - name: Checkout repository
@@ -96,6 +102,8 @@ jobs:
           context: .
           file: ./api.Dockerfile
           push: true
+          provenance: mode=max
+          sbom: true
           build-args: |
             NODE_ENV=${{ env.NODE_ENV }}
           tags: |
@@ -110,6 +118,8 @@ jobs:
           context: .
           file: ./nginx.Dockerfile
           push: true
+          provenance: mode=max
+          sbom: true
           build-args: |
             NODE_ENV=${{ env.NODE_ENV }}
             APP_PORT=${{ env.APP_PORT }}
