@@ -357,7 +357,7 @@ Webhook-join JWT is the **third login**: join and auth in one call. \`roditId\` 
 
 3. **Raw Ed25519 login (shell / non-plugin):**
 
-   \`GET ${apiBase}/api/login/timestamp\` → sign UTF-8 \`roditid + timestamp_iso\` (no separator) → \`POST ${apiBase}/api/login\` with \`base64url_signature\` → **immediately** \`POST …/join\` (or create+autoJoin). That pair **is** login — do not stop at the JWT. Then use \`Authorization: Bearer <jwt_token>\` on REST or MCP.
+   \`GET ${apiBase}/api/login/timestamp\` → sign UTF-8 \`roditid + timestamp_iso + nonce\` (no separators; single-use \`nonce\` from the challenge — mandatory since rodit-auth-be 11.0.0) → \`POST ${apiBase}/api/login\` with \`base64url_signature\` + \`nonce\` → **immediately** \`POST …/join\` (or create+autoJoin). That pair **is** login — do not stop at the JWT. Then use \`Authorization: Bearer <jwt_token>\` on REST or MCP.
 
    Cheat sheet: \`${apiBase}/api/mcp/resource/doc:skills\`
 
