@@ -154,6 +154,10 @@ jobs:
   test-and-deploy:
     needs: build-images
     runs-on: ubuntu-latest
+    # Development tier (syntheticlc-app) retired 2026-12-17 "for the time being" —
+    # main-only deploys. Build + tests still run on development pushes; to restore
+    # the dev tier, remove this line.
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout deploy scripts
