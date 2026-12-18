@@ -794,7 +794,18 @@ async function startServer() {
 
     // Create and initialize the client in one step
     roditClient = await RoditClient.create('server');
-    
+
+    // rodit-auth-be 11.1.0: explicit own-RODiT presence state. Without a real
+    // own RODiT for the implicit account this instance cannot authenticate
+    // peers — log the error and exit instead of running degraded/looping.
+    if (typeof roditClient.hasOwnRodit === 'function' && !roditClient.hasOwnRodit()) {
+      logger.errorWithContext(
+        'No own RODiT found for the implicit account — refusing to start (enroll at purchase.identyclaw.com)',
+        { component: 'AppLifecycle', operation: 'startup.ownRoditPresence' }
+      );
+      process.exit(1);
+    }
+
     // Update app.locals with the fully initialized client
     app.locals.roditClient = roditClient;
     gameWebhooks.setRoditClient(roditClient);
